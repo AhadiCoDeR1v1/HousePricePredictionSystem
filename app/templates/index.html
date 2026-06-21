@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        House Price Prediction
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        House Price Prediction System
+    </h1>
+
+    <form action="/predict" method="POST">
+
+        <input
+                type="number"
+                step="0.1"
+                name="area"
+                placeholder="Area in Marla"
+                required
+        >
+
+        <input
+                type="number"
+                name="bedrooms"
+                placeholder="Bedrooms"
+                required
+        >
+
+        <input
+                type="number"
+                name="bathrooms"
+                placeholder="Bathrooms"
+                required
+        >
+
+        <input
+                type="text"
+                name="location"
+                placeholder="Location"
+                required
+        >
+
+        <button type="submit">
+
+            Predict Price
+
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+
+    <div class="result">
+
+        <h2>
+            {{ prediction_text }}
+        </h2>
+
+        <h3>
+            {{ crore_text }}
+        </h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
